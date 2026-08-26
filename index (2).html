@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty Tips — Glow Naturally</title>
+<style>
+  :root{
+    --pink-50:#fff5f7;
+    --pink-100:#ffe4ec;
+    --pink-200:#ffc9dc;
+    --pink-300:#ffa8c5;
+    --pink-400:#ff87ae;
+    --pink-500:#f9678f;
+    --rose-600:#e04c78;
+    --plum-700:#8a3f5b;
+    --gold:#f3c98b;
+    --cream:#fffaf6;
+    --text-dark:#4a2c3a;
+    --text-mid:#7a5566;
+    --shadow-soft: 0 10px 30px rgba(224,76,120,0.12);
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:linear-gradient(180deg,var(--pink-50),var(--cream) 30%);
+    color:var(--text-dark);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Georgia', 'Times New Roman', serif;font-weight:700;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  section{padding:70px 0;}
+  .section-title{
+    text-align:center;
+    font-size:clamp(1.8rem,3vw,2.4rem);
+    color:var(--rose-600);
+    margin-bottom:10px;
+  }
+  .section-sub{
+    text-align:center;
+    color:var(--text-mid);
+    max-width:560px;
+    margin:0 auto 40px;
+    font-size:0.98rem;
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,250,246,0.85);
+    backdrop-filter:blur(10px);
+    box-shadow:0 2px 18px rgba(224,76,120,0.08);
+  }
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    font-size:1.5rem;
+    font-weight:800;
+    color:var(--rose-600);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    letter-spacing:0.5px;
+  }
+  .logo span{
+    display:inline-block;
+    font-size:1.4rem;
+  }
+  .nav-links{
+    display:flex;
+    gap:36px;
+  }
+  .nav-links a{
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--text-dark);
+    position:relative;
+    padding:6px 0;
+    transition:color 0.3s ease;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:0;
+    height:2px;
+    width:0;
+    background:var(--pink-400);
+    transition:width 0.3s ease;
+  }
+  .nav-links a:hover{color:var(--rose-600);}
+  .nav-links a:hover::after{width:100%;}
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    padding:6px;
+    z-index:1100;
+  }
+  .hamburger span{
+    width:26px;
+    height:3px;
+    background:var(--rose-600);
+    border-radius:3px;
+    transition:all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    background:var(--cream);
+    position:fixed;
+    top:0;
+    right:0;
+    height:100vh;
+    width:min(78vw,320px);
+    padding:100px 32px 32px;
+    box-shadow:-6px 0 30px rgba(224,76,120,0.15);
+    transform:translateX(100%);
+    transition:transform 0.35s ease;
+    z-index:1050;
+  }
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu a{
+    padding:16px 0;
+    font-size:1.1rem;
+    font-weight:600;
+    border-bottom:1px solid var(--pink-100);
+    color:var(--text-dark);
+  }
+  .overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(74,44,58,0.35);
+    z-index:1040;
+    opacity:0;
+    transition:opacity 0.3s ease;
+  }
+  .overlay.open{display:block;opacity:1;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:90px 0 110px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+  }
+  .hero-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:0.55;
+    z-index:0;
+  }
+  .blob1{
+    width:380px;height:380px;
+    background:radial-gradient(circle at 30% 30%, var(--pink-200), var(--pink-400));
+    top:-120px; right:-100px;
+    animation:float1 8s ease-in-out infinite;
+  }
+  .blob2{
+    width:260px;height:260px;
+    background:radial-gradient(circle at 40% 40%, var(--gold), var(--pink-300));
+    bottom:-80px; right:180px;
+    animation:float2 7s ease-in-out infinite;
+  }
+  .blob3{
+    width:180px;height:180px;
+    background:radial-gradient(circle at 50% 50%, #ffffff, var(--pink-100));
+    top:60px; left:-60px;
+    animation:float1 9s ease-in-out infinite reverse;
+  }
+  @keyframes float1{
+    0%,100%{transform:translateY(0) translateX(0);}
+    50%{transform:translateY(-25px) translateX(15px);}
+  }
+  @keyframes float2{
+    0%,100%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(20px) scale(1.05);}
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+    width:100%;
+  }
+  .hero-text{flex:1 1 420px;}
+  .hero-text h1{
+    font-size:clamp(2.2rem,5vw,3.4rem);
+    color:var(--rose-600);
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .hero-text h1 em{
+    font-style:normal;
+    color:var(--plum-700);
+    background:linear-gradient(120deg,var(--pink-200) 0%, var(--pink-200) 100%);
+    background-repeat:no-repeat;
+    background-size:100% 40%;
+    background-position:0 88%;
+    padding:0 4px;
+  }
+  .hero-text p{
+    color:var(--text-mid);
+    font-size:1.05rem;
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:linear-gradient(135deg,var(--pink-400),var(--rose-600));
+    color:#fff;
+    padding:16px 34px;
+    border-radius:50px;
+    font-weight:700;
+    font-size:1rem;
+    box-shadow:0 12px 24px rgba(224,76,120,0.3);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px rgba(224,76,120,0.4);
+  }
+  .hero-visual{
+    flex:1 1 320px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    min-height:340px;
+  }
+  .glow-circle{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:linear-gradient(160deg, var(--pink-200), var(--pink-400) 60%, var(--gold));
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 30px 60px rgba(224,76,120,0.35), inset 0 0 40px rgba(255,255,255,0.4);
+    animation:pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+  }
+  .glow-circle::before{
+    content:'';
+    position:absolute;
+    width:220px;height:220px;
+    border-radius:50%;
+    border:2px dashed rgba(255,255,255,0.6);
+    animation:spin 20s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .glow-circle .emoji-center{
+    font-size:5rem;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,0.15));
+  }
+  .sparkle{
+    position:absolute;
+    font-size:1.6rem;
+    animation:sparkle 3s ease-in-out infinite;
+  }
+  .s1{top:10%;left:5%;animation-delay:0.2s;}
+  .s2{bottom:15%;right:0;animation-delay:1s;}
+  .s3{top:0;right:20%;animation-delay:1.8s;}
+  @keyframes sparkle{
+    0%,100%{opacity:0.2;transform:scale(0.8) rotate(0deg);}
+    50%{opacity:1;transform:scale(1.2) rotate(20deg);}
+  }
+
+  /* ===== CATEGORY CARDS ===== */
+  .categories-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:24px;
+  }
+  .cat-card{
+    background:#fff;
+    border-radius:var(--radius-lg);
+    padding:32px 22px;
+    text-align:center;
+    box-shadow:var(--shadow-soft);
+    border:1px solid var(--pink-100);
+    cursor:pointer;
+    transition:transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .cat-card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(160deg,var(--pink-100),transparent 60%);
+    opacity:0;
+    transition:opacity 0.3s ease;
+  }
+  .cat-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 20px 40px rgba(224,76,120,0.22);
+  }
+  .cat-card:hover::before{opacity:1;}
+  .cat-card.active{
+    background:linear-gradient(160deg,var(--pink-400),var(--rose-600));
+    color:#fff;
+  }
+  .cat-card.active .cat-desc{color:rgba(255,255,255,0.9);}
+  .cat-icon{
+    font-size:2.6rem;
+    margin-bottom:14px;
+    display:inline-block;
+    position:relative;
+    z-index:1;
+  }
+  .cat-name{
+    font-family:'Georgia',serif;
+    font-size:1.15rem;
+    margin-bottom:6px;
+    position:relative;
+    z-index:1;
+  }
+  .cat-desc{
+    font-size:0.85rem;
+    color:var(--text-mid);
+    position:relative;
+    z-index:1;
+  }
+
+  .filter-note{
+    text-align:center;
+    margin-top:28px;
+    color:var(--rose-600);
+    font-weight:600;
+    font-size:0.95rem;
+    min-height:24px;
+  }
+
+  /* ===== TIPS SECTION ===== */
+  .tips-section{background:linear-gradient(180deg,var(--cream),var(--pink-50));}
+  .search-wrap{
+    max-width:460px;
+    margin:0 auto 40px;
+    position:relative;
+  }
+  .search-wrap input{
+    width:100%;
+    padding:16px 50px 16px 22px;
+    border-radius:50px;
+    border:2px solid var(--pink-200);
+    font-size:1rem;
+    outline:none;
+    background:#fff;
+    transition:border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .search-wrap input:focus{
+    border-color:var(--pink-400);
+    box-shadow:0 0 0 4px rgba(255,168,197,0.25);
+  }
+  .search-wrap .search-icon{
+    position:absolute;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:1.2rem;
+    color:var(--pink-400);
+    pointer-events:none;
+  }
+
+  .tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+  }
+  .tip-card{
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:26px 22px;
+    box-shadow:var(--shadow-soft);
+    border-left:4px solid var(--pink-300);
+    transition:transform 0.3s ease, border-color 0.3s ease;
+    animation:fadeUp 0.5s ease both;
+  }
+  .tip-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--rose-600);
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .tip-card .tip-icon{font-size:1.6rem;margin-bottom:10px;display:block;}
+  .tip-card h4{font-size:1.02rem;margin-bottom:6px;color:var(--plum-700);}
+  .tip-card p{font-size:0.88rem;color:var(--text-mid);}
+  .no-results{
+    text-align:center;
+    color:var(--text-mid);
+    padding:30px;
+    display:none;
+  }
+
+  .center-btn-wrap{
+    text-align:center;
+    margin-top:36px;
+  }
+  .btn-outline{
+    background:transparent;
+    border:2px solid var(--pink-400);
+    color:var(--rose-600);
+    padding:13px 30px;
+    border-radius:50px;
+    font-weight:700;
+    transition:all 0.3s ease;
+  }
+  .btn-outline:hover{
+    background:var(--pink-400);
+    color:#fff;
+    transform:translateY(-2px);
+  }
+
+  /* ===== TIP OF THE DAY ===== */
+  .totd-section{
+    display:flex;
+    justify-content:center;
+  }
+  .totd-card{
+    max-width:640px;
+    width:100%;
+    background:linear-gradient(135deg,var(--plum-700),var(--rose-600));
+    color:#fff;
+    border-radius:var(--radius-lg);
+    padding:44px 36px;
+    text-align:center;
+    box-shadow:0 24px 50px rgba(138,63,91,0.35);
+    position:relative;
+    overflow:hidden;
+  }
+  .totd-card::after{
+    content:'✨';
+    position:absolute;
+    font-size:8rem;
+    opacity:0.08;
+    right:-10px;
+    bottom:-30px;
+    transform:rotate(-10deg);
+  }
+  .totd-badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.18);
+    padding:6px 18px;
+    border-radius:50px;
+    font-size:0.8rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    font-weight:700;
+  }
+  #totd-text{
+    font-size:1.3rem;
+    font-family:'Georgia',serif;
+    margin-bottom:26px;
+    min-height:60px;
+    transition:opacity 0.3s ease;
+  }
+  .btn-light{
+    background:#fff;
+    color:var(--rose-600);
+    padding:13px 28px;
+    border-radius:50px;
+    font-weight:700;
+    transition:transform 0.25s ease;
+  }
+  .btn-light:hover{transform:translateY(-3px) scale(1.03);}
+
+  /* ===== ABOUT ===== */
+  .about-section{
+    background:linear-gradient(180deg,var(--pink-50),var(--cream));
+  }
+  .about-wrap{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+  }
+  .about-visual{
+    flex:1 1 260px;
+    display:flex;
+    justify-content:center;
+  }
+  .about-circle{
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    background:linear-gradient(160deg, var(--gold), var(--pink-400) 60%, var(--rose-600));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 24px 50px rgba(224,76,120,0.3), inset 0 0 30px rgba(255,255,255,0.35);
+    position:relative;
+    animation:pulse 4s ease-in-out infinite;
+  }
+  .about-circle::before{
+    content:'';
+    position:absolute;
+    width:170px;height:170px;
+    border-radius:50%;
+    border:2px dashed rgba(255,255,255,0.55);
+    animation:spin 22s linear infinite;
+  }
+  .about-circle span{
+    font-size:4rem;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,0.15));
+  }
+  .about-text{flex:1 1 420px;}
+  .about-text h2{
+    font-size:clamp(1.6rem,3vw,2.1rem);
+    color:var(--rose-600);
+    margin-bottom:18px;
+    line-height:1.3;
+  }
+  .about-text p{
+    color:var(--text-mid);
+    font-size:1rem;
+    margin-bottom:16px;
+    max-width:560px;
+  }
+  .about-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:30px;
+    max-width:560px;
+    align-items:stretch;
+  }
+  .about-card{
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:18px 12px;
+    box-shadow:var(--shadow-soft);
+    border:1px solid var(--pink-100);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    height:100%;
+    min-height:96px;
+  }
+  .about-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px rgba(224,76,120,0.2);
+  }
+  .about-card .about-label{
+    font-size:0.7rem;
+    letter-spacing:1px;
+    font-weight:700;
+    color:var(--pink-400);
+    text-transform:uppercase;
+    margin-bottom:6px;
+    white-space:nowrap;
+  }
+  .about-card .about-value{
+    font-family:'Georgia',serif;
+    font-size:0.95rem;
+    color:var(--plum-700);
+    font-weight:700;
+    line-height:1.3;
+    overflow-wrap:break-word;
+    word-break:break-word;
+    hyphens:auto;
+  }
+  @media (max-width:480px){
+    .about-cards{
+      gap:10px;
+    }
+    .about-card{
+      padding:14px 8px;
+      min-height:82px;
+    }
+    .about-card .about-label{
+      font-size:0.62rem;
+      margin-bottom:4px;
+    }
+    .about-card .about-value{
+      font-size:0.8rem;
+      line-height:1.25;
+    }
+  }
+  @media (max-width:360px){
+    .about-cards{
+      grid-template-columns:repeat(3,1fr);
+      gap:6px;
+    }
+    .about-card{
+      padding:10px 4px;
+      min-height:78px;
+    }
+    .about-card .about-label{
+      font-size:0.56rem;
+    }
+    .about-card .about-value{
+      font-size:0.72rem;
+    }
+  }
+
+  /* ===== ROUTINE ===== */
+  .routine-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+  }
+  .routine-card{
+    background:#fff;
+    border-radius:var(--radius-lg);
+    padding:34px 30px;
+    box-shadow:var(--shadow-soft);
+  }
+  .routine-card h3{
+    color:var(--rose-600);
+    font-size:1.4rem;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .routine-steps{counter-reset:step;}
+  .routine-steps li{
+    list-style:none;
+    display:flex;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px dashed var(--pink-100);
+    align-items:flex-start;
+  }
+  .routine-steps li:last-child{border-bottom:none;}
+  .step-num{
+    counter-increment:step;
+    flex-shrink:0;
+    width:32px;height:32px;
+    border-radius:50%;
+    background:var(--pink-100);
+    color:var(--rose-600);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:0.9rem;
+  }
+  .step-num::before{content:counter(step);}
+  .step-text strong{display:block;color:var(--plum-700);font-size:0.98rem;margin-bottom:2px;}
+  .step-text span{font-size:0.85rem;color:var(--text-mid);}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:linear-gradient(160deg,var(--plum-700),#5d2c40);
+    color:#fff;
+    padding:60px 0 28px;
+    margin-top:40px;
+  }
+  .footer-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:32px;
+    padding-bottom:32px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .footer-brand h3{
+    font-size:1.4rem;
+    margin-bottom:10px;
+    color:#fff;
+  }
+  .footer-brand p{
+    color:rgba(255,255,255,0.75);
+    max-width:280px;
+    font-size:0.9rem;
+  }
+  .footer-links h4{
+    font-size:1rem;
+    margin-bottom:16px;
+    color:var(--pink-200);
+  }
+  .footer-links ul li{margin-bottom:10px;}
+  .footer-links a{
+    color:rgba(255,255,255,0.8);
+    font-size:0.9rem;
+    transition:color 0.25s ease, padding-left 0.25s ease;
+  }
+  .footer-links a:hover{color:var(--pink-200);padding-left:4px;}
+  .footer-bottom{
+    text-align:center;
+    padding-top:24px;
+    font-size:0.82rem;
+    color:rgba(255,255,255,0.6);
+  }
+
+  /* ===== BACK TO TOP ===== */
+  #backToTop{
+    position:fixed;
+    bottom:28px;
+    right:28px;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--pink-400),var(--rose-600));
+    color:#fff;
+    font-size:1.2rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 24px rgba(224,76,120,0.4);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(15px);
+    transition:all 0.35s ease;
+    z-index:900;
+  }
+  #backToTop.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  #backToTop:hover{transform:translateY(-4px) scale(1.05);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+    .mobile-menu, .overlay{display:flex;}
+  }
+  @media (min-width:901px){
+    .mobile-menu, .overlay{display:none !important;}
+  }
+  @media (max-width:600px){
+    section{padding:50px 0;}
+    .hero{padding:60px 0 80px;}
+    .totd-card{padding:32px 22px;}
+    .glow-circle{width:220px;height:220px;}
+    .glow-circle::before{width:160px;height:160px;}
+    .glow-circle .emoji-center{font-size:3.6rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo"><span>💗</span> Beauty Tips</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skincare-cat">Skincare</a></li>
+      <li><a href="#haircare-cat">Haircare</a></li>
+      <li><a href="#makeup-cat">Makeup</a></li>
+      <li><a href="#wellness">Wellness</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#skincare-cat">Skincare</a>
+  <a href="#haircare-cat">Haircare</a>
+  <a href="#makeup-cat">Makeup</a>
+  <a href="#wellness">Wellness</a>
+  <a href="#about">About</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-blob blob3"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <h1>Glow Naturally, <em>Feel Beautiful</em></h1>
+      <p>Discover simple, everyday beauty tips and self-care rituals that help you look after your skin, hair, and wellbeing — the natural way.</p>
+      <a href="#categories" class="btn-primary">✨ Explore Tips</a>
+    </div>
+    <div class="hero-visual">
+      <span class="sparkle s1">✨</span>
+      <span class="sparkle s2">💫</span>
+      <span class="sparkle s3">⭐</span>
+      <div class="glow-circle">
+        <span class="emoji-center">🌸</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <h2 class="section-title">Beauty Categories</h2>
+    <p class="section-sub">Explore tips tailored to every part of your beauty routine.</p>
+    <div class="categories-grid" id="categoriesGrid">
+      <div class="cat-card" id="skincare-cat" data-cat="skincare">
+        <span class="cat-icon">🧴</span>
+        <div class="cat-name">Skincare</div>
+        <div class="cat-desc">Healthy, radiant skin every day</div>
+      </div>
+      <div class="cat-card" id="haircare-cat" data-cat="haircare">
+        <span class="cat-icon">💇‍♀️</span>
+        <div class="cat-name">Haircare</div>
+        <div class="cat-desc">Strong, shiny & nourished hair</div>
+      </div>
+      <div class="cat-card" id="makeup-cat" data-cat="makeup">
+        <span class="cat-icon">💄</span>
+        <div class="cat-name">Makeup</div>
+        <div class="cat-desc">Simple looks that enhance you</div>
+      </div>
+      <div class="cat-card" data-cat="lip">
+        <span class="cat-icon">💋</span>
+        <div class="cat-name">Lip Care</div>
+        <div class="cat-desc">Soft, smooth, kissable lips</div>
+      </div>
+      <div class="cat-card" data-cat="nail">
+        <span class="cat-icon">💅</span>
+        <div class="cat-name">Nail Care</div>
+        <div class="cat-desc">Strong nails, pretty hands</div>
+      </div>
+      <div class="cat-card" data-cat="selfcare">
+        <span class="cat-icon">🛁</span>
+        <div class="cat-name">Self Care</div>
+        <div class="cat-desc">Rest, relax & recharge</div>
+      </div>
+    </div>
+    <div class="filter-note" id="filterNote"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container about-wrap">
+    <div class="about-visual">
+      <div class="about-circle"><span>🌷</span></div>
+    </div>
+    <div class="about-text">
+      <h2>Helping You Glow, One Tip at a Time.</h2>
+      <p>I'm a student passionate about beauty, skincare, and self-care. This Beauty Tips project shares simple and useful beauty ideas, skincare routines, haircare tips, makeup suggestions, and everyday self-care advice.</p>
+      <p>I believe beauty is about feeling confident and taking care of yourself. Every tip should be simple, practical, and easy to follow.</p>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-label">Education</div>
+          <div class="about-value">12th Passed</div>
+        </div>
+        <div class="about-card">
+          <div class="about-label">Currently</div>
+          <div class="about-value">2nd Year • Sem 3</div>
+        </div>
+        <div class="about-card">
+          <div class="about-label">Focus</div>
+          <div class="about-value">Beauty & Self-Care</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY TIPS -->
+<section class="tips-section" id="wellness">
+  <div class="container">
+    <h2 class="section-title">Daily Beauty Tips</h2>
+    <p class="section-sub">Small habits, big glow. Search or filter by category above.</p>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search beauty tips...">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="tips-grid" id="tipsGrid"></div>
+    <p class="no-results" id="noResults">No tips found. Try a different search 💭</p>
+
+    <div class="center-btn-wrap">
+      <button class="btn-outline" id="showMoreBtn">Show More Tips</button>
+    </div>
+  </div>
+</section>
+
+<!-- TIP OF THE DAY -->
+<section class="totd-section">
+  <div class="container">
+    <div class="totd-card">
+      <span class="totd-badge">Tip of the Day</span>
+      <p id="totd-text">Loading...</p>
+      <button class="btn-light" id="newTipBtn">🔄 New Tip</button>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section id="routine">
+  <div class="container">
+    <h2 class="section-title">Simple Beauty Routine</h2>
+    <p class="section-sub">A gentle daily rhythm for glowing skin, morning and night.</p>
+    <div class="routine-grid">
+      <div class="routine-card">
+        <h3>☀️ Morning Routine</h3>
+        <ol class="routine-steps">
+          <li><span class="step-num"></span><div class="step-text"><strong>Cleanse</strong><span>Wash face with a gentle cleanser</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Tone</strong><span>Balance skin with a light toner</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Moisturize</strong><span>Lock in hydration for the day</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Sunscreen</strong><span>Protect skin with SPF daily</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Light Makeup</strong><span>Optional — enhance your natural glow</span></div></li>
+        </ol>
+      </div>
+      <div class="routine-card">
+        <h3>🌙 Night Routine</h3>
+        <ol class="routine-steps">
+          <li><span class="step-num"></span><div class="step-text"><strong>Remove Makeup</strong><span>Never sleep with makeup on</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Cleanse</strong><span>Deep clean pores after the day</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Treat</strong><span>Apply serum or spot treatment</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Moisturize</strong><span>Use a richer night cream</span></div></li>
+          <li><span class="step-num"></span><div class="step-text"><strong>Sleep Well</strong><span>Aim for 7–8 hours of rest</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>💗 Beauty Tips</h3>
+        <p>Simple tips for your everyday glow.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#wellness">Daily Tips</a></li>
+          <li><a href="#routine">Routine</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#skincare-cat">Skincare</a></li>
+          <li><a href="#haircare-cat">Haircare</a></li>
+          <li><a href="#makeup-cat">Makeup</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="year"></span> Beauty Tips. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Mobile Menu ---------- */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const overlay = document.getElementById('overlay');
+
+function toggleMenu(open){
+  hamburger.classList.toggle('open', open);
+  mobileMenu.classList.toggle('open', open);
+  overlay.classList.toggle('open', open);
+}
+hamburger.addEventListener('click', () => {
+  toggleMenu(!mobileMenu.classList.contains('open'));
+});
+overlay.addEventListener('click', () => toggleMenu(false));
+document.querySelectorAll('.mobile-menu a').forEach(a=>{
+  a.addEventListener('click', ()=> toggleMenu(false));
+});
+
+/* ---------- Category filter data ---------- */
+const categoryCards = document.querySelectorAll('.cat-card');
+const filterNote = document.getElementById('filterNote');
+let activeCategory = 'all';
+
+categoryCards.forEach(card=>{
+  card.addEventListener('click', ()=>{
+    const cat = card.getAttribute('data-cat');
+    if(activeCategory === cat){
+      activeCategory = 'all';
+      categoryCards.forEach(c=>c.classList.remove('active'));
+      filterNote.textContent = '';
+    } else {
+      activeCategory = cat;
+      categoryCards.forEach(c=>c.classList.remove('active'));
+      card.classList.add('active');
+      filterNote.textContent = 'Showing tips for: ' + card.querySelector('.cat-name').textContent;
+    }
+    renderTips();
+    document.getElementById('wellness').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+/* ---------- Tips data ---------- */
+const allTips = [
+  {icon:'💧', title:'Stay Hydrated', text:'Drink plenty of water daily to keep your skin plump and glowing.', cat:'skincare'},
+  {icon:'🌙', title:'Remove Makeup Before Sleep', text:'Always cleanse your face before bed to let skin breathe overnight.', cat:'makeup'},
+  {icon:'☀️', title:'Use Sunscreen', text:'Apply SPF every morning, even on cloudy days, to prevent sun damage.', cat:'skincare'},
+  {icon:'🧴', title:'Keep Skin Moisturized', text:'A good moisturizer locks in hydration and keeps skin soft all day.', cat:'skincare'},
+  {icon:'💆‍♀️', title:'Care For Your Hair', text:'Oil your hair weekly and avoid excessive heat styling for healthy strands.', cat:'haircare'},
+  {icon:'😴', title:'Get Enough Sleep', text:'Aim for 7–8 hours of sleep for naturally glowing, rested skin.', cat:'selfcare'},
+  {icon:'🍎', title:'Eat Nutritious Food', text:'A balanced diet rich in fruits and veggies reflects on your skin.', cat:'selfcare'},
+  {icon:'💋', title:'Exfoliate Your Lips', text:'Gently scrub lips weekly to remove dryness and keep them soft.', cat:'lip'},
+  {icon:'💅', title:'Moisturize Cuticles', text:'Apply cuticle oil regularly to keep nails healthy and strong.', cat:'nail'},
+  {icon:'🧖‍♀️', title:'Steam Your Face', text:'Weekly facial steaming opens pores and deep cleans skin.', cat:'skincare'},
+  {icon:'🪮', title:'Brush Hair Gently', text:'Use a wide-tooth comb to avoid breakage and hair fall.', cat:'haircare'},
+  {icon:'🧘‍♀️', title:'Practice Self Care', text:'Take 10 minutes daily just for yourself — breathe, relax, reset.', cat:'selfcare'},
+  {icon:'🎨', title:'Keep Makeup Light', text:'Let your skin breathe with minimal, natural-looking makeup daily.', cat:'makeup'},
+  {icon:'🧊', title:'Ice Roll Your Face', text:'Ice rolling reduces puffiness and boosts circulation instantly.', cat:'skincare'},
+  {icon:'🥑', title:'Try Natural Masks', text:'Use avocado or honey masks weekly for extra nourishment.', cat:'skincare'},
+  {icon:'✂️', title:'Trim Hair Regularly', text:'Trim split ends every 6-8 weeks for healthier looking hair.', cat:'haircare'},
+  {icon:'💦', title:'Hydrate Your Lips', text:'Apply a nourishing lip balm before bed every night.', cat:'lip'},
+  {icon:'🖐️', title:'Moisturize Your Hands', text:'Hands show age fast — moisturize them as often as your face.', cat:'nail'}
+];
+
+let visibleCount = 6;
+const tipsGrid = document.getElementById('tipsGrid');
+const noResults = document.getElementById('noResults');
+const searchInput = document.getElementById('searchInput');
+const showMoreBtn = document.getElementById('showMoreBtn');
+
+function getFilteredTips(){
+  const query = searchInput.value.trim().toLowerCase();
+  return allTips.filter(tip=>{
+    const matchesCat = activeCategory === 'all' || tip.cat === activeCategory;
+    const matchesSearch = !query || tip.title.toLowerCase().includes(query) || tip.text.toLowerCase().includes(query);
+    return matchesCat && matchesSearch;
+  });
+}
+
+function renderTips(){
+  const filtered = getFilteredTips();
+  tipsGrid.innerHTML = '';
+
+  if(filtered.length === 0){
+    noResults.style.display = 'block';
+    showMoreBtn.style.display = 'none';
+    return;
+  }
+  noResults.style.display = 'none';
+
+  const toShow = filtered.slice(0, visibleCount);
+  toShow.forEach((tip, i)=>{
+    const card = document.createElement('div');
+    card.className = 'tip-card';
+    card.style.animationDelay = (i * 0.05) + 's';
+    card.innerHTML = `
+      <span class="tip-icon">${tip.icon}</span>
+      <h4>${tip.title}</h4>
+      <p>${tip.text}</p>
+    `;
+    tipsGrid.appendChild(card);
+  });
+
+  showMoreBtn.style.display = filtered.length > visibleCount ? 'inline-block' : 'none';
+}
+
+searchInput.addEventListener('input', ()=>{
+  visibleCount = 6;
+  renderTips();
+});
+
+showMoreBtn.addEventListener('click', ()=>{
+  visibleCount += 6;
+  renderTips();
+});
+
+renderTips();
+
+/* ---------- Tip of the Day ---------- */
+const totdText = document.getElementById('totd-text');
+const newTipBtn = document.getElementById('newTipBtn');
+
+function showRandomTip(){
+  const randomIndex = Math.floor(Math.random() * allTips.length);
+  const tip = allTips[randomIndex];
+  totdText.style.opacity = 0;
+  setTimeout(()=>{
+    totdText.textContent = `${tip.icon} ${tip.text}`;
+    totdText.style.opacity = 1;
+  }, 200);
+}
+showRandomTip();
+newTipBtn.addEventListener('click', showRandomTip);
+
+/* ---------- Back to top ---------- */
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 400){
+    backToTop.classList.add('show');
+  } else {
+    backToTop.classList.remove('show');
+  }
+});
+backToTop.addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
